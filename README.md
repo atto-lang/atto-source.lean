@@ -30,7 +30,7 @@ This compiler is one of several independent `atto-source.*` implementations. Its
 
 ## Current status
 
-**Scaffold only.** The `attoc-lean` stub prints its version and **refuses every compilation request** with exit code 2 and an `ATTO-E-CAPABILITY-UNSUPPORTED` message on stderr, so nothing can mistake it for a working compiler. It has not been built locally or in CI yet: the toolchain was not available when this scaffold was written.
+**Scaffold only.** The `attoc-lean` stub prints its version and **refuses every compilation request** with exit code 2 and an `ATTO-E-CAPABILITY-UNSUPPORTED` message on stderr, so nothing can mistake it for a working compiler. Built and smoke-tested locally on macOS on 2026-12-25 with Lean 4.37.1 (constant-folding proof checked); CI runs the same build and smoke test on Ubuntu (`.github/workflows/ci.yml`).
 
 Capability state lives in [`atto-capabilities.json`](atto-capabilities.json): every feature is `not_executed`, certification `NOT_CERTIFIED`.
 
@@ -42,7 +42,7 @@ lake build && ./tests/smoke.sh .lake/build/bin/attoc-lean
 
 ## Roadmap (intent, not feature support)
 
-- M0 scaffold, fail-closed stub, and a first verified-pass seed: a constant-folding pass with a semantic-preservation theorem for a two-constructor core (`AttoLean/Core.lean`). The proof is written but **not yet checked by Lean**; M0 is done only when `lake build` accepts it.
+- M0 scaffold, fail-closed stub, and a first verified-pass seed: a constant-folding pass with a semantic-preservation theorem for a two-constructor core (`AttoLean/Core.lean`). The proof is checked by Lean 4.37.1 (`lake build`, no `sorry`).
 - M1 core expressions, let/val bindings and functions with a small-step or big-step semantics; reconcile with atto-formal-verification.
 - M2 ownership: prove that the drop-insertion pass releases every owned value exactly once on every path.
 - M3 continuation lowering preserves observable traces for the suspension subset.

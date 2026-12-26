@@ -23,7 +23,7 @@ The long-term goal is that frontends and backends combine through the MIR interc
 
 ## Milestones
 
-0. M0 scaffold, fail-closed stub, and a first verified-pass seed: a constant-folding pass with a semantic-preservation theorem for a two-constructor core (`AttoLean/Core.lean`). The proof is written but **not yet checked by Lean**; M0 is done only when `lake build` accepts it.
+0. M0 scaffold, fail-closed stub, and a first verified-pass seed: a constant-folding pass with a semantic-preservation theorem for a two-constructor core (`AttoLean/Core.lean`). The proof is checked by Lean 4.37.1 (`lake build`, no `sorry`).
 1. M1 core expressions, let/val bindings and functions with a small-step or big-step semantics; reconcile with atto-formal-verification.
 2. M2 ownership: prove that the drop-insertion pass releases every owned value exactly once on every path.
 3. M3 continuation lowering preserves observable traces for the suspension subset.
@@ -32,7 +32,7 @@ The long-term goal is that frontends and backends combine through the MIR interc
 ## Risks and constraints
 
 - Proofs cover the stated model only; the parser, emitter and runtime remain in the trusted base until separately verified.
-- Pin the Lean toolchain before relying on proofs in CI (`lean-toolchain` currently tracks `stable`).
+- The Lean toolchain is pinned in `lean-toolchain` (v4.37.1); bump it deliberately.
 
 ## Evidence rules
 

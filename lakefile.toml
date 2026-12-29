@@ -1,0 +1,10 @@
+name = "atto-source-lean"
+version = "0.0.0"
+defaultTargets = ["attoc-lean"]
+
+[[lean_lib]]
+name = "AttoLean"
+
+[[lean_exe]]
+name = "attoc-lean"
+root = "Main"

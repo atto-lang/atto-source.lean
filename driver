@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+[ "$#" = 6 ] && [ "$1" = --native-session-v1 ] && [ "$2" = regular ] || exit 1
+exec lean --run "$(dirname "$0")/native-deps/Session.lean" "$@"
